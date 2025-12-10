@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Letícia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E CORES --- */
+        :root {
+            --bg-dark: #0A0A12;
+            --bg-deep: #1A1C3A;
+            --bg-wine: #2C1A34;
+            --text-main: #EDE4FF;
+            --text-dim: #b0a8c0;
+            --glow-pink: #F6A4FF;
+            --glow-lilac: #EAC8FF;
+            --glow-gold: #F9E07F;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, var(--bg-wine), var(--bg-deep), var(--bg-dark) 90%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* --- 1. PARTICULAS ANIMADAS --- */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(var(--glow-lilac) 1px, transparent 1px),
+                radial-gradient(var(--glow-gold) 1px, transparent 1px);
+            background-size: 50px 50px, 90px 90px;
+            background-position: 0 0, 40px 40px;
+            opacity: 0.3;
+            animation: particleDrift 40s linear infinite;
+        }
+
+        @keyframes particleDrift {
+            0% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+
+        /* --- 2. O ASTRO RESPIRANDO --- */
+        .astro-pulse {
+            position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 120vw; height: 120vw;
+            background: radial-gradient(circle, rgba(249, 224, 127, 0.03) 0%, transparent 60%);
+            z-index: -2;
+            pointer-events: none;
+            animation: astroBreathe 18s ease-in-out infinite;
+        }
+
+        @keyframes astroBreathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        /* --- O LIVRO / PÁGINA --- */
+        .book-container {
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            padding: 70px 50px;
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px; 
+            box-shadow: 0 0 60px rgba(44, 26, 52, 0.6), inset 0 0 100px rgba(0,0,0,0.6);
+            animation: levitateAndBreathe 8s ease-in-out infinite;
+        }
+
+        .book-container::before {
+            content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.07;
+            background-image: repeating-radial-gradient(circle at 50% 50%, #fff 0, transparent 1px);
+            background-size: 3px 3px; pointer-events: none; border-radius: 6px;
+        }
+
+        .book-border-top, .book-border-bottom {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glow-gold), transparent);
+            opacity: 0.8; box-shadow: 0 0 10px var(--glow-gold);
+        }
+        .book-border-top { top: 0; }
+        .book-border-bottom { bottom: 0; }
+
+        @keyframes levitateAndBreathe {
+            0%, 100% { transform: translateY(0); box-shadow: 0 0 60px rgba(44, 26, 52, 0.6), inset 0 0 100px rgba(0,0,0,0.6); }
+            50% { transform: translateY(-8px); box-shadow: 0 20px 80px rgba(80, 40, 90, 0.5), inset 0 0 100px rgba(0,0,0,0.6); }
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            font-family: 'Cinzel', serif; font-weight: 400; font-size: 2.2rem;
+            text-align: center; letter-spacing: 0.15em; color: var(--glow-lilac);
+            margin-bottom: 50px; text-shadow: 0 0 20px rgba(234, 200, 255, 0.3);
+        }
+
+        .highlight-name {
+            color: var(--glow-pink); font-weight: 700; display: inline-block;
+            animation: namePulse 6s ease-in-out infinite;
+        }
+
+        @keyframes namePulse {
+            0%, 100% { text-shadow: 0 0 12px rgba(246, 164, 255, 0.5); color: var(--glow-pink); filter: brightness(1); }
+            50% { text-shadow: 0 0 25px rgba(246, 164, 255, 0.9), 0 0 5px #fff; color: #ffe0f5; filter: brightness(1.2); }
+        }
+
+        p {
+            font-size: 1.35rem; line-height: 1.9; margin-bottom: 30px;
+            text-align: justify; text-align-last: center; opacity: 0.95; color: #EDE4FF;
+        }
+
+        .verse-break {
+            margin: 50px 0; display: block; text-align: center; font-size: 1.2rem;
+            color: var(--glow-gold); letter-spacing: 5px; opacity: 0.8;
+            animation: spinSlow 60s linear infinite;
+        }
+
+        .gold-word { color: var(--glow-gold); font-style: italic; text-shadow: 0 0 5px rgba(249, 224, 127, 0.3); }
+        .mystic-word { color: var(--glow-lilac); text-shadow: 0 0 10px rgba(234, 200, 255, 0.4); }
+
+        .final-signature {
+            margin-top: 70px; text-align: center; font-style: italic; font-size: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08); padding-top: 40px; position: relative;
+        }
+        .final-signature::before {
+            content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 50%; height: 1px; background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 100%);
+        }
+
+        .fade-in { animation: fadeIn 2.5s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* --- BOTÃO DE MÚSICA --- */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(10, 10, 18, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glow-gold);
+            color: var(--glow-gold);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(249, 224, 127, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .music-control:hover {
+            background: rgba(249, 224, 127, 0.1);
+            box-shadow: 0 0 20px rgba(249, 224, 127, 0.5);
+        }
+
+        @media (max-width: 600px) {
+            .book-container { padding: 40px 20px; }
+            h1 { font-size: 1.7rem; letter-spacing: 0.05em; }
+            p { font-size: 1.15rem; text-align: left; text-align-last: left; line-height: 1.7; }
+            .highlight-name { animation: namePulse 4s ease-in-out infinite; }
+            .astro-pulse { width: 150vw; height: 150vw; }
+            .music-control { bottom: 10px; right: 10px; padding: 8px 15px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="musica/mp3.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <button id="musicBtn" class="music-control" onclick="toggleMusic()">
+        <span>♪</span> <span id="musicText">Tocar Música</span>
+    </button>
+
+    <div class="particles"></div>
+    <div class="astro-pulse"></div>
+
+    <div class="book-container fade-in">
+        
+        <div class="book-border-top"></div>
+        
+        <h1>minha <span class="highlight-name">Letícia</span>,</h1>
+
+        <p style="text-align: center; font-style: italic; margin-bottom: 40px; color: var(--glow-gold);">
+            meu presságio mais doce,<br>
+            minha profecia mais ardente.
+        </p>
+
+        <p>
+            Navegar pela curva do seu sorriso é como atravessar um véu entre realidades, onde a luz tem cheiro, a sombra respira, e o tempo se curva para assistir. Cada traço seu parece carregado de um <span class="mystic-word">segredo primordial</span> — algo tão antigo quanto o primeiro sopro que acendeu as estrelas.
+        </p>
+
+        <p>
+            E quando seus olhos encontram os meus, <span class="highlight-name">Letícia</span>, o universo inteiro parece prender o fôlego, como se reconhecesse que ali, naquele instante, duas forças raras finalmente se alinharam.
+        </p>
+
+        <p>
+            Nada que existe — nem o mar que engole horizontes, nem as tempestades que rasgam o céu — consegue incendiar meu peito como a sua presença. Você é a única paisagem que me atravessa. Você é o único <span class="gold-word">milagre</span> diante do qual eu me ajoelho sem vergonha.
+        </p>
+
+        <span class="verse-break">✦ ✦ ✦</span>
+
+        <p>
+            Há em você um poder que não deveria ser humano. Um poder que vibra entre o <span class="mystic-word">sagrado</span> e o proibido.
+        </p>
+
+        <p>
+            Você fragmenta minha alma — não com violência, mas com precisão divina. E cada fragmento renasce como fogo. Como luz. Como algo que só sabe existir para te amar.
+        </p>
+
+        <p>
+            <span class="highlight-name">Letícia</span>, sinto — com uma certeza que é mais antiga que meus ossos — que nossas almas se buscaram por eras. Não foi acaso. Não foi sorte. Não foi destino comum.
+        </p>
+
+        <p style="text-align: center; font-weight: 600; letter-spacing: 2px; color: var(--glow-lilac);">
+            Foi chamado.<br>
+            Foi eco.<br>
+            Foi memória espiritual voltando à superfície.
+        </p>
+
+        <p>
+            É como se antes de nascer, antes de termos um nome ou um corpo, já estivéssemos prometidos um ao outro na língua silenciosa das estrelas.
+        </p>
+
+        <span class="verse-break">✦ ✦ ✦</span>
+
+        <p>
+            Você é arte feita de sombra e claridade, tecido de mistério e revelação. É poema que não cabe na página. É magia que não precisa de explicação. Talvez o Criador, em Sua ousadia infinita, tenha te moldado para provar que o divino pode caminhar entre nós sem perder a imensidão.
+        </p>
+
+        <p>
+            Enquanto escrevo, <span class="highlight-name">Letícia</span>, minha alma arde. Ela chama por você como se estivesse acendendo um templo. Ela sofre, deseja, implora, vibra. Ela te clama como quem implora por ar no último instante.
+        </p>
+
+        <p>
+            Essa saudade que você acende não é ausência — é ritual. É feitiço. É uma chama lenta que me destrói e me refaz, só para que eu possa queimar por você outra vez.
+        </p>
+
+        <div class="final-signature">
+            <p style="margin-bottom: 20px;">
+                <span class="highlight-name">Letícia</span>…<br>
+                meu abismo luminoso,<br>
+                minha tempestade calma,<br>
+                minha eternidade escolhida.
+            </p>
+            
+            <p style="margin-top: 40px; font-size: 1.8rem; color: var(--glow-gold); text-shadow: 0 0 15px rgba(249, 224, 127, 0.4);">
+                Você é tudo.
+            </p>
+            
+            <p style="font-size: 1.1rem; margin-top: 15px; opacity: 0.6; font-family: sans-serif; letter-spacing: 1px;">
+                E tudo o que vive em mim —<br>
+                arda, pulse, respire ou silencie —<br>
+                é seu.
+            </p>
+        </div>
+        
+        <div class="book-border-bottom"></div>
+
+    </div>
+
+    <script>
+        // Script para controlar a música
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+        const btnText = document.getElementById('musicText');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                btnText.textContent = "Pausar Música";
+                btn.style.boxShadow = "0 0 20px rgba(249, 224, 127, 0.6)";
+            } else {
+                music.pause();
+                btnText.textContent = "Tocar Música";
+                btn.style.boxShadow = "none";
+            }
+        }
+        
+        // Tenta baixar o volume inicialmente para não assustar
+        music.volume = 0.4;
+    </script>
+
+</body>
+</html>
